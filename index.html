@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#131121">
+<title>Pegel! • Das Schätzspiel</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:530px;padding:22px 18px;background:radial-gradient(ellipse at top,#302453,transparent 70%) #131121;color:#fffaf0;font:17px/1.45 system-ui;min-height:100vh;min-height:100dvh;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;--a:#caff68}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{font-weight:1000;font-size:23px;letter-spacing:-1px;margin-bottom:26px}button,select{-webkit-appearance:none;appearance:none;font:inherit;font-weight:750;border:none;border-radius:16px;background:var(--a);color:#171324;padding:15px;width:100%;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.97)}.alt,select{background:#ffffff14;color:white}.alt{padding:10px;font-size:15px}header button{width:auto}option{color:black}h1{font-size:clamp(46px,12vw,72px);line-height:.98;letter-spacing:-.065em;margin:18px 0}strong,summary{color:var(--a)}p,details{color:#d2cce3}section{border-radius:26px;padding:22px;background:#fff3dd;color:#211832;margin:18px 0;box-shadow:0 6px #ad91ff;overflow-wrap:anywhere}h2{font-size:clamp(23px,6vw,32px);line-height:1.16;letter-spacing:-.04em;margin:14px 0 22px}small{font-size:12px;letter-spacing:1.6px;font-weight:850;text-transform:uppercase}b{display:inline-grid;place-items:center;background:#c9b3ff;border-radius:50%;width:35px;height:35px;flex-shrink:0}section div{display:flex;align-items:center;gap:12px;margin-top:8px}section div:last-child b{background:#ff997b}details,.alt,select{margin:8px 0}summary{cursor:pointer;font-weight:700}main{text-align:left}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.grid button{padding:14px 0;font-size:21px}.big{font-size:88px;font-weight:1000;text-align:center;line-height:1.1;color:var(--a)}.meter{height:94px;display:flex;gap:5px;align-items:end;transform:rotate(-4deg);margin:18px 5px 32px}.meter i{flex:1;background:var(--a);border-radius:8px}.meter i:nth-child(n+6){background:#bca2ff}.meter i:nth-child(n+9){background:#ff9579}progress{width:100%;accent-color:var(--a)}label{flex:1;font-size:14px}footer{margin-top:24px}
+.nojs{background:#ff9579;color:#171324;padding:14px;border-radius:16px;font-weight:700}
+</style>
+</head>
+<body>
+<header>◒ PEGEL! <button class="alt" data-f="color()">◐ Farbe</button></header><main id="app"><noscript><p class="nojs">JavaScript ist hier blockiert. Bitte die Datei in Safari öffnen (nicht in der Vorschau der Dateien-App, Mail oder WhatsApp).</p></noscript></main>
+<details><summary>Wie geht’s?</summary><p>Alle kennen die Szene. Nur die Person am Zug sieht ihre Zufallszahl. Versteckt sie wieder und spielt die Szene so intensiv, wie es die Zahl vorgibt. Reden und Gesten sind erlaubt. Keine Zahlen verraten oder mit den Fingern zeigen!</p><p>Die anderen einigen sich auf einen Tipp. Genau getroffen gibt 3 Punkte, um 1 daneben 2, um 2 daneben 1, sonst 0. Ihr gewinnt zusammen mit durchschnittlich 2 Punkten pro Szene. Wechselt nach jeder Szene im Uhrzeigersinn.</p></details>
+<script>
+const cards=`Eine schwarze Katze kreuzt deinen Weg. Wie abergläubisch bist du?|Ach, süß.|Der ganze Urlaub ist verflucht.
+Du hast im Lotto gewonnen. Zeig deine Freude!|Müdes Lächeln|Du kaufst das Dorf
+Deine Katze bringt dir etwas Lebendiges ins Bett. Reagiere.|Kurz die Decke lupfen|Du ziehst noch heute aus
+Verkaufe uns einen gebrauchten Teebeutel.|Eher peinlich|Die Erfindung des Jahrhunderts
+Du kommentierst ein Schneckenrennen.|Kurz vorm Einschlafen|WM-Finale in der Nachspielzeit
+Erkläre deinem Chef, warum du im Bademantel da bist.|Kleinlaut|Du setzt den neuen Dresscode
+Du steigst ins kalte Meer. Mach das Geräusch dazu.|Lauwarme Wanne|Eisloch in Finnland
+Dein Friseur zeigt dir den Hinterkopf. Wie enttäuscht bist du?|Ein Haar steht ab|Wo gibt’s hier Mützen?
+Dein Navi sagt „Bitte wenden“. Spiele das Navi.|Freundlicher Hinweis|Letzter Hilferuf
+Bedanke dich für eine einzelne Kartoffel zum Geburtstag.|Höflich genickt|Du widmest ihr ein Lied
+Du bist DJ und der Bass setzt ein. Zeig deinen Tanz.|Ein Zeh wippt|Der Boden muss erneuert werden
+Du moderierst das Wetter. Morgen regnet es.|Ein paar Tropfen|Baut schon mal ein Boot
+Du hast die letzte Pizza gegessen. Wie schuldig fühlst du dich?|Welche Pizza?|Öffentliche Entschuldigung
+Flirte mit einer Zimmerpflanze.|Schüchterner Blick|Heiratsantrag im Gartencenter
+Tu so, als würdest du ein Gurkenglas öffnen.|Schon offen|Olympisches Gewichtheben
+Du hörst nachts etwas im Flur. Wie gruselig ist es?|Der Kühlschrank|Der Kühlschrank läuft herum
+Du bist ein Türsteher. Lass jemanden rein.|Widerwillig|Der Club gehört jetzt dir
+Spiel einen Wecker am Montagmorgen.|Sanftes Vogelzwitschern|Evakuierung der ganzen Straße
+Beschreibe das WLAN in deiner Ferienwohnung.|Brieftauben wären schneller|Du empfängst schon morgen
+Dein Date klatscht bei der Landung. Wie peinlich ist dir das?|Leichtes Räuspern|Du verlässt das Land allein
+Verkünde, dass der Grill bereit ist.|Beiläufig|Krönung auf dem Balkon
+Du siehst die Rechnung nach dem Brunch.|Passt schon|Du musst die Spülküche übernehmen
+Du bist ein Hund und dein Mensch kommt zurück.|Er war am Briefkasten|Er war auf dem Mars
+Beschwere dich über eine Erbse zu wenig im Essen.|Vorsichtige Nachfrage|Sondersitzung im Bundestag
+Du probierst eine Chili. Wie scharf ist sie?|Gurke|Du siehst neue Farben
+Dein Team gewinnt in letzter Sekunde. Kommentiere!|Sachlicher Bericht|Das Mikrofon gibt auf
+Verabschiede dich von deinem alten Sofa.|Bis dann|Große Trauerrede
+Mache das Startgeräusch deines Traumfahrzeugs.|E-Bike|Mondrakete
+Du bist ein Geist. Erschrecke uns!|Verlegenes Buh|Das Haus steht morgen leer
+Du begrüßt einen Freund am Bahnhof.|Gestern erst gesehen|Seit dem Kindergarten verschollen`.split('\n').map(s=>s.split('|'))
+const app=document.querySelector('main'),btn=(s,f,c='')=>'<button type="button" class="'+c+'" data-f="'+f+'">'+s+'</button>'
+let n=4,laps=2,t,score,deck=[],card,num,hue=0
+function color(){document.body.style.setProperty('--a',['#caff68','#ffabde','#71eaff','#ffd272'][++hue%4])}
+function show(s){app.innerHTML=s;scrollTo(0,0)}
+function opts(values,x){return values.map(v=>'<option '+(v===x?'selected':'')+'>'+v+'</option>').join('')}
+function home(){show('<small>30 Szenen • Ein Team</small><h1>Wie sehr<br><strong>drehst du auf?</strong></h1><div class="meter">'+Array.from({length:10},(_,i)=>'<i style="height:'+(18+i*9)+'%"></i>').join('')+'</div><p>Eine Person spielt. Die anderen erraten die geheime Zahl von 1 bis 10.</p><div class="row"><label>Personen<select data-k="n">'+opts([2,3,4,5,6,7,8,9,10],n)+'</select></label><label>Szenen pro Person<select data-k="laps">'+opts([1,2,3],laps)+'</select></label></div>'+btn('Spiel starten →','start()'))}
+function start(){t=score=0;card=null;deck=[];draw()}
+function draw(){if(!deck.length)deck=cards.filter(x=>x!==card);card=deck.splice(Math.floor(Math.random()*deck.length),1)[0];num=1+Math.floor(Math.random()*10);ready()}
+function head(){return '<div class="row"><small>Szene '+(t+1)+' / '+n*laps+'</small><strong>'+score+' Punkte</strong></div><progress value="'+t+'" max="'+n*laps+'"></progress>'}
+function scene(){return '<section><small>Person '+(t%n+1)+' spielt</small><h2>'+card[0]+'</h2><div><b>1</b>'+card[1]+'</div><div><b>10</b>'+card[2]+'</div></section>'}
+function ready(){show(head()+scene()+'<p>Alle lesen mit. Dann schaut nur Person '+(t%n+1)+' aufs Display.</p>'+btn('Geheime Zahl zeigen','secret()')+btn('Andere Szene ↻','draw()','alt'))}
+function secret(){show(head()+'<p>Nur für Person '+(t%n+1)+' · Merke dir deine Stärke!</p><div class="big">'+num+'</div>'+scene()+btn('Zahl verdecken & spielen','guess()'))}
+function guess(){show(head()+scene()+'<p>Person '+(t%n+1)+' spielt vor. Was tippt der Rest des Teams?</p><div class="grid">'+Array.from({length:10},(_,i)=>btn(i+1,'result('+(i+1)+')')).join('')+'</div>')}
+function result(g){let p=Math.max(0,3-Math.abs(num-g));score+=p;t++;show('<small>Szene '+t+' ausgewertet</small><h1>'+(p===3?'Volltreffer!':p?'Knapp dran!':'Daneben!')+'</h1><section><div class="row">Euer Tipp <b>'+g+'</b></div><div class="row">Geheime Zahl <b>'+num+'</b></div></section><h2>+'+p+' · Jetzt '+score+' von '+2*n*laps+' Zielpunkten</h2>'+btn(t===n*laps?'Endstand ansehen':'Weiter zu Person '+(t%n+1)+' →',t===n*laps?'end()':'draw()'))}
+function end(){show('<small>Endstand • '+t+' Szenen</small><h1>'+(score>=2*t?'Ihr habt gewonnen!':'Fast eingespielt!')+'</h1><h2><strong>'+score+' Punkte</strong> · Ziel '+2*t+'</h2>'+btn('Neue Partie','home()'))}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&app.querySelector('.big'))ready()})
+const F={color,home,start,draw,secret,guess,result,end}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const m=b.dataset.f.match(/^(\w+)\((\d*)\)$/);if(m&&F[m[1]])F[m[1]](m[2]?+m[2]:undefined)})
+document.addEventListener('change',e=>{const k=e.target.dataset.k;if(k==='n')n=+e.target.value;if(k==='laps')laps=+e.target.value})
+document.addEventListener('touchstart',()=>{},{passive:true})
+home()
+</script>
+</body>
+</html>
