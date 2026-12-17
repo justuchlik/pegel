@@ -13,51 +13,121 @@
 </head>
 <body>
 <header>◒ PEGEL! <button class="alt" data-f="color()">◐ Farbe</button></header><main id="app"><noscript><p class="nojs">JavaScript ist hier blockiert. Bitte die Datei in Safari öffnen (nicht in der Vorschau der Dateien-App, Mail oder WhatsApp).</p></noscript></main>
-<details><summary>Wie geht’s?</summary><p>Alle kennen die Szene. Nur die Person am Zug sieht ihre Zufallszahl. Versteckt sie wieder und spielt die Szene so intensiv, wie es die Zahl vorgibt. Reden und Gesten sind erlaubt. Keine Zahlen verraten oder mit den Fingern zeigen!</p><p>Die anderen einigen sich auf einen Tipp. Genau getroffen gibt 3 Punkte, um 1 daneben 2, um 2 daneben 1, sonst 0. Ihr gewinnt zusammen mit durchschnittlich 2 Punkten pro Szene. Wechselt nach jeder Szene im Uhrzeigersinn.</p></details>
+<details><summary>Wie geht’s?</summary><p>Alle kennen die Frage. Nur die Person am Zug sieht ihre Zufallszahl. Versteckt sie wieder und beantwortet die Frage nur mit Worten – so gut oder schlecht, wie es die Zahl vorgibt. Keine Pantomime, keine Zahlen verraten!</p><p>Die anderen einigen sich auf einen Tipp. Genau getroffen gibt 3 Punkte, um 1 daneben 2, um 2 daneben 1, sonst 0. Ihr gewinnt zusammen mit durchschnittlich 2 Punkten pro Szene. Wechselt nach jeder Szene im Uhrzeigersinn.</p></details>
 <script>
-const cards=`Eine schwarze Katze kreuzt deinen Weg. Wie abergläubisch bist du?|Ach, süß.|Der ganze Urlaub ist verflucht.
-Du hast im Lotto gewonnen. Zeig deine Freude!|Müdes Lächeln|Du kaufst das Dorf
-Deine Katze bringt dir etwas Lebendiges ins Bett. Reagiere.|Kurz die Decke lupfen|Du ziehst noch heute aus
-Verkaufe uns einen gebrauchten Teebeutel.|Eher peinlich|Die Erfindung des Jahrhunderts
-Du kommentierst ein Schneckenrennen.|Kurz vorm Einschlafen|WM-Finale in der Nachspielzeit
-Erkläre deinem Chef, warum du im Bademantel da bist.|Kleinlaut|Du setzt den neuen Dresscode
-Du steigst ins kalte Meer. Mach das Geräusch dazu.|Lauwarme Wanne|Eisloch in Finnland
-Dein Friseur zeigt dir den Hinterkopf. Wie enttäuscht bist du?|Ein Haar steht ab|Wo gibt’s hier Mützen?
-Dein Navi sagt „Bitte wenden“. Spiele das Navi.|Freundlicher Hinweis|Letzter Hilferuf
-Bedanke dich für eine einzelne Kartoffel zum Geburtstag.|Höflich genickt|Du widmest ihr ein Lied
-Du bist DJ und der Bass setzt ein. Zeig deinen Tanz.|Ein Zeh wippt|Der Boden muss erneuert werden
-Du moderierst das Wetter. Morgen regnet es.|Ein paar Tropfen|Baut schon mal ein Boot
-Du hast die letzte Pizza gegessen. Wie schuldig fühlst du dich?|Welche Pizza?|Öffentliche Entschuldigung
-Flirte mit einer Zimmerpflanze.|Schüchterner Blick|Heiratsantrag im Gartencenter
-Tu so, als würdest du ein Gurkenglas öffnen.|Schon offen|Olympisches Gewichtheben
-Du hörst nachts etwas im Flur. Wie gruselig ist es?|Der Kühlschrank|Der Kühlschrank läuft herum
-Du bist ein Türsteher. Lass jemanden rein.|Widerwillig|Der Club gehört jetzt dir
-Spiel einen Wecker am Montagmorgen.|Sanftes Vogelzwitschern|Evakuierung der ganzen Straße
-Beschreibe das WLAN in deiner Ferienwohnung.|Brieftauben wären schneller|Du empfängst schon morgen
-Dein Date klatscht bei der Landung. Wie peinlich ist dir das?|Leichtes Räuspern|Du verlässt das Land allein
-Verkünde, dass der Grill bereit ist.|Beiläufig|Krönung auf dem Balkon
-Du siehst die Rechnung nach dem Brunch.|Passt schon|Du musst die Spülküche übernehmen
-Du bist ein Hund und dein Mensch kommt zurück.|Er war am Briefkasten|Er war auf dem Mars
-Beschwere dich über eine Erbse zu wenig im Essen.|Vorsichtige Nachfrage|Sondersitzung im Bundestag
-Du probierst eine Chili. Wie scharf ist sie?|Gurke|Du siehst neue Farben
-Dein Team gewinnt in letzter Sekunde. Kommentiere!|Sachlicher Bericht|Das Mikrofon gibt auf
-Verabschiede dich von deinem alten Sofa.|Bis dann|Große Trauerrede
-Mache das Startgeräusch deines Traumfahrzeugs.|E-Bike|Mondrakete
-Du bist ein Geist. Erschrecke uns!|Verlegenes Buh|Das Haus steht morgen leer
-Du begrüßt einen Freund am Bahnhof.|Gestern erst gesehen|Seit dem Kindergarten verschollen`.split('\n').map(s=>s.split('|'))
+const cards=`Nennt ein Gericht für ein erstes Date.|Peinlich|Perfekt
+Was isst du um 3 Uhr nachts?|Traurig|Genial
+Nennt ein Pizza-Topping.|Verbrechen|Kunstwerk
+Was bringst du zur Grillparty mit?|Enttäuschung|Star des Abends
+Nennt ein Getränk für eine Hochzeit.|Skandal|Legendär
+Was gibt's im Kantinen-Menü?|Ungenießbar|Sternekoch
+Nennt ein Eis für einen heißen Tag.|Bloß nicht|Himmlisch
+Was liegt im Kühlschrank einer WG?|Gefährlich|Vorbildlich
+Nennt eine Zutat für einen Kuchen.|Zerstört ihn|Krönt ihn
+Was isst du im Kino?|Die anderen fliehen|Alle wollen was ab
+Nennt eine Ausrede fürs Zuspätkommen.|Durchschaubar|Glaubwürdig
+Was sagst du im Vorstellungsgespräch über deine Schwächen?|Absage|Sofort eingestellt
+Nennt einen Grund für einen Krankheitstag.|Lächerlich|Wasserdicht
+Was steht auf deiner To-do-Liste?|Unwichtig|Lebensentscheidend
+Nennt ein Hobby für den Lebenslauf.|Schadet dir|Beeindruckt alle
+Was schreibst du in die Abwesenheitsnotiz?|Unprofessionell|Vorbildlich
+Nennt einen Job.|Albtraum|Traumjob
+Was machst du in der Mittagspause?|Langweilig|Abenteuer
+Nennt ein Geschenk für den Chef.|Kündigungsgrund|Beförderung
+Was sagst du, wenn der Wecker klingelt?|Verzweifelt|Motiviert
+Nennt ein Urlaubsziel.|Nie wieder|Paradies
+Was packst du für eine Weltreise ein?|Nutzlos|Unverzichtbar
+Nennt ein Souvenir.|Staubfänger|Schatz
+Was passiert am Flughafen?|Katastrophe|Reibungslos
+Nennt eine Unterkunft.|Bruchbude|Luxus pur
+Was erlebst du auf einem Campingtrip?|Albtraum|Bestes Wochenende
+Nennt ein Fortbewegungsmittel.|Qual|Purer Genuss
+Was steht im Reiseführer über deine Stadt?|Meiden|Muss man sehen
+Nennt eine Urlaubsaktivität.|Einschläfernd|Adrenalin
+Was sagst du dem Hotel bei der Bewertung?|Vernichtend|Schwärmerisch
+Nennt einen Anmachspruch.|Fremdscham|Unwiderstehlich
+Wo findet das erste Date statt?|Desaster|Romantisch
+Nennt einen Kosenamen.|Beleidigend|Herzerwärmend
+Was schenkst du zum Jahrestag?|Trennungsgrund|Tränen der Rührung
+Nennt einen Grund für eine Trennung.|Kleinigkeit|Absolut verständlich
+Was schreibst du deinem Schwarm?|Blockiert|Sofortige Antwort
+Nennt eine Eigenschaft beim Partner.|Dealbreaker|Hauptgewinn
+Was sagst du beim Heiratsantrag?|Nein|Ja, sofort!
+Nennt einen Freundschaftsdienst.|Selbstverständlich|Lebensrettend
+Was machst du am Junggesellenabschied?|Harmlos|Wird nie erzählt
+Nennt ein Thema beim Familienessen.|Entspannt|Eskalation
+Was sagst du deinen Eltern bei einem schlechten Zeugnis?|Hausarrest|Sie lachen
+Nennt einen Haustiernamen.|Grausam|Perfekt
+Was findet man auf dem Dachboden?|Müll|Wertvoll
+Nennt ein Möbelstück.|Sperrmüll|Designklassiker
+Was ist das Problem mit den Nachbarn?|Kaum der Rede wert|Fall für die Polizei
+Nennt eine Hausarbeit.|Erträglich|Folter
+Was sagt Oma beim Besuch?|Harmlos|Legendär
+Nennt ein Weihnachtsgeschenk.|Umtauschen|Wunschtraum
+Was passiert bei einer Hausparty?|Ruhiger Abend|Polizeieinsatz
+Nennt einen Film.|Eingeschlafen|Meisterwerk
+Was singst du beim Karaoke?|Leere Bar|Standing Ovations
+Nennt eine Sportart.|Ungefährlich|Lebensgefährlich
+Was machst du an einem Regentag?|Öde|Herrlich
+Nennt ein Verhalten beim Brettspiel.|Fair|Spielt nie wieder mit
+Welche Superkraft wünschst du dir?|Nutzlos|Weltherrschaft
+Nennt einen Bandnamen.|Grottig|Stadionfüller
+Was steht in deinem Insta-Post?|Peinlich|Geht viral
+Nennt eine Serie zum Bingen.|Abgebrochen|Nacht durchgemacht
+Was ist die Mutprobe?|Harmlos|Wahnsinn
+Nennt ein Schulfach.|Qual|Lieblingsfach
+Was sagst du, wenn du die Hausaufgaben vergessen hast?|Nachsitzen|Lehrer glaubt's
+Nennt eine Erfindung.|Überflüssig|Verändert die Welt
+Was ist ein Fun Fact über dich?|Gähn|Unglaublich
+Nennt eine Prüfungsfrage.|Babyleicht|Unlösbar
+Was weißt du über Dinosaurier?|Falsch|Professor-Niveau
+Nennt ein Wort, das du schwer findest.|Easy|Zungenbrecher
+Was steht im Klassenbuch über dich?|Musterschüler|Schulverweis
+Nennt einen Lebensratschlag.|Gefährlich|Weise
+Was ist eine Nobelpreis-Idee?|Lachnummer|Preisverdächtig
+Nennt etwas, das dich nervt.|Kaum|Raserei
+Was macht dir Angst?|Süß|Panik
+Nennt etwas, das dich glücklich macht.|Kurz zufrieden|Ekstase
+Was ist dir peinlich?|Egal|Auswandern
+Nennt eine Überraschung.|Enttäuschend|Umwerfend
+Was würdest du bereuen?|Kaum|Lebenslang
+Nennt einen Geruch.|Ekelhaft|Herrlich
+Was ist ein Geräusch?|Beruhigend|Unerträglich
+Nennt etwas, das man im Aufzug sagt.|Normal|Alle steigen aus
+Was ist eine Lüge?|Harmlos|Unverzeihlich
+Was machst du mit einer Million Euro?|Langweilig|Verrückt
+Welcher Promi wärst du gern für einen Tag?|Bloß nicht|Traum
+Nennt eine Zeitreise-Destination.|Tödlich|Faszinierend
+Was machst du als Bundeskanzler zuerst?|Unsinnig|Genial
+Nennt ein Tier, das du sein willst.|Armes Ding|Majestätisch
+Was bist du in der Zombie-Apokalypse?|Erstes Opfer|Anführer
+Nennt einen letzten Wunsch.|Bescheiden|Größenwahn
+Was nimmst du mit auf den Mars?|Nutzlos|Überlebenswichtig
+Nennt ein neues Gesetz.|Absurd|Sofort umsetzen
+Was machst du, wenn du unsichtbar wärst?|Harmlos|Kriminell
+Nennt einen Vornamen für ein Baby.|Mobbing garantiert|Wunderschön
+Was ist ein Partyspiel?|Stimmungskiller|Party des Jahres
+Nennt einen Beruf für einen Roboter.|Gefährlich|Perfekt geeignet
+Was steht auf deinem Grabstein?|Traurig|Alle lachen
+Nennt ein Wort für „sehr gut“.|Ganz okay|Überirdisch
+Was ist ein Weltrekord, den du brichst?|Lächerlich|Historisch
+Nennt einen Grund, nicht aufzustehen.|Schwach|Absolut berechtigt
+Was findet man in einer Handtasche?|Normal|Verdächtig
+Nennt einen Satz für eine Rede.|Buhrufe|Tränen im Publikum
+Was ist eine Superkraft für Montage?|Bringt nichts|Rettet die Woche`.split('\n').map(s=>s.split('|'))
 const app=document.querySelector('main'),btn=(s,f,c='')=>'<button type="button" class="'+c+'" data-f="'+f+'">'+s+'</button>'
 let n=4,laps=2,t,score,deck=[],card,num,hue=0
 function color(){document.body.style.setProperty('--a',['#caff68','#ffabde','#71eaff','#ffd272'][++hue%4])}
 function show(s){app.innerHTML=s;scrollTo(0,0)}
 function opts(values,x){return values.map(v=>'<option '+(v===x?'selected':'')+'>'+v+'</option>').join('')}
-function home(){show('<small>30 Szenen • Ein Team</small><h1>Wie sehr<br><strong>drehst du auf?</strong></h1><div class="meter">'+Array.from({length:10},(_,i)=>'<i style="height:'+(18+i*9)+'%"></i>').join('')+'</div><p>Eine Person spielt. Die anderen erraten die geheime Zahl von 1 bis 10.</p><div class="row"><label>Personen<select data-k="n">'+opts([2,3,4,5,6,7,8,9,10],n)+'</select></label><label>Szenen pro Person<select data-k="laps">'+opts([1,2,3],laps)+'</select></label></div>'+btn('Spiel starten →','start()'))}
+function home(){show('<small>100 Fragen • Ein Team</small><h1>Wie sehr<br><strong>drehst du auf?</strong></h1><div class="meter">'+Array.from({length:10},(_,i)=>'<i style="height:'+(18+i*9)+'%"></i>').join('')+'</div><p>Eine Person spielt. Die anderen erraten die geheime Zahl von 1 bis 10.</p><div class="row"><label>Personen<select data-k="n">'+opts([2,3,4,5,6,7,8,9,10],n)+'</select></label><label>Szenen pro Person<select data-k="laps">'+opts([1,2,3],laps)+'</select></label></div>'+btn('Spiel starten →','start()'))}
 function start(){t=score=0;card=null;deck=[];draw()}
 function draw(){if(!deck.length)deck=cards.filter(x=>x!==card);card=deck.splice(Math.floor(Math.random()*deck.length),1)[0];num=1+Math.floor(Math.random()*10);ready()}
 function head(){return '<div class="row"><small>Szene '+(t+1)+' / '+n*laps+'</small><strong>'+score+' Punkte</strong></div><progress value="'+t+'" max="'+n*laps+'"></progress>'}
-function scene(){return '<section><small>Person '+(t%n+1)+' spielt</small><h2>'+card[0]+'</h2><div><b>1</b>'+card[1]+'</div><div><b>10</b>'+card[2]+'</div></section>'}
-function ready(){show(head()+scene()+'<p>Alle lesen mit. Dann schaut nur Person '+(t%n+1)+' aufs Display.</p>'+btn('Geheime Zahl zeigen','secret()')+btn('Andere Szene ↻','draw()','alt'))}
-function secret(){show(head()+'<p>Nur für Person '+(t%n+1)+' · Merke dir deine Stärke!</p><div class="big">'+num+'</div>'+scene()+btn('Zahl verdecken & spielen','guess()'))}
-function guess(){show(head()+scene()+'<p>Person '+(t%n+1)+' spielt vor. Was tippt der Rest des Teams?</p><div class="grid">'+Array.from({length:10},(_,i)=>btn(i+1,'result('+(i+1)+')')).join('')+'</div>')}
+function scene(){return '<section><small>Person '+(t%n+1)+' antwortet</small><h2>'+card[0]+'</h2><div><b>1</b>'+card[1]+'</div><div><b>10</b>'+card[2]+'</div></section>'}
+function ready(){show(head()+scene()+'<p>Alle lesen mit. Dann schaut nur Person '+(t%n+1)+' aufs Display.</p>'+btn('Geheime Zahl zeigen','secret()')+btn('Andere Frage ↻','draw()','alt'))}
+function secret(){show(head()+'<p>Nur für Person '+(t%n+1)+' · Merke dir deine Stärke!</p><div class="big">'+num+'</div>'+scene()+btn('Zahl verdecken & antworten','guess()'))}
+function guess(){show(head()+scene()+'<p>Person '+(t%n+1)+' antwortet. Was tippt der Rest des Teams?</p><div class="grid">'+Array.from({length:10},(_,i)=>btn(i+1,'result('+(i+1)+')')).join('')+'</div>')}
 function result(g){let p=Math.max(0,3-Math.abs(num-g));score+=p;t++;show('<small>Szene '+t+' ausgewertet</small><h1>'+(p===3?'Volltreffer!':p?'Knapp dran!':'Daneben!')+'</h1><section><div class="row">Euer Tipp <b>'+g+'</b></div><div class="row">Geheime Zahl <b>'+num+'</b></div></section><h2>+'+p+' · Jetzt '+score+' von '+2*n*laps+' Zielpunkten</h2>'+btn(t===n*laps?'Endstand ansehen':'Weiter zu Person '+(t%n+1)+' →',t===n*laps?'end()':'draw()'))}
 function end(){show('<small>Endstand • '+t+' Szenen</small><h1>'+(score>=2*t?'Ihr habt gewonnen!':'Fast eingespielt!')+'</h1><h2><strong>'+score+' Punkte</strong> · Ziel '+2*t+'</h2>'+btn('Neue Partie','home()'))}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&app.querySelector('.big'))ready()})
